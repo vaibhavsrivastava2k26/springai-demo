@@ -1,6 +1,9 @@
 package dev.scorpio.springai.springaidemo.config;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
+import org.springframework.ai.chat.memory.ChatMemory;
+import org.springframework.ai.chat.memory.InMemoryChatMemoryRepository;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -9,7 +12,7 @@ import org.springframework.context.annotation.Configuration;
 public class AIConfig {
 
     @Bean
-    ChatClient chatClient(ChatModel model){
+    ChatClient chatClient(ChatModel model) {
         return ChatClient.builder(model).build();
     }
 }
